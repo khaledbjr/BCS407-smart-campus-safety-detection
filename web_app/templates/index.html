@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smart Campus Safety Detection</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}?v=5">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">SC</div>
+        <div>
+          <div class="brand-title">Smart Campus</div>
+          <div class="brand-subtitle">Safety AI</div>
+        </div>
+      </div>
+
+      <div class="sidebar-card">
+        <div class="sidebar-label">Model</div>
+        <div class="sidebar-value">YOLOv8n</div>
+        <div class="sidebar-meta">CPU-ready object detection</div>
+      </div>
+
+      <div class="sidebar-card">
+        <div class="sidebar-label">Dataset</div>
+        <div class="sidebar-value">1,930</div>
+        <div class="sidebar-meta">merged YOLOv8 images</div>
+        <div class="sidebar-note">1466 train + 240 val + 224 test</div>
+      </div>
+
+      <div class="sidebar-card">
+        <div class="sidebar-label">Main Score</div>
+        <div class="sidebar-value">0.897</div>
+        <div class="sidebar-meta">mAP@0.5 on test split</div>
+      </div>
+
+      <div class="class-list">
+        <div class="section-label">Classes</div>
+        {% for cls in classes %}
+        <div class="class-row">
+          <span class="class-dot" style="background: {{ cls.color }}"></span>
+          <span>{{ cls.name }}</span>
+        </div>
+        {% endfor %}
+      </div>
+    </aside>
+
+    <main class="workspace">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Computer Vision Object Detection</p>
+          <h1>Smart Campus Safety Detection</h1>
+          <p class="subhead">Upload an unseen image and review bounding boxes, confidence scores, and class predictions.</p>
+        </div>
+        <div class="status-pill" id="statusPill">Ready</div>
+      </header>
+
+      <section class="metrics-grid">
+        <div class="metric">
+          <span>Precision</span>
+          <strong>0.884</strong>
+        </div>
+        <div class="metric">
+          <span>Recall</span>
+          <strong>0.896</strong>
+        </div>
+        <div class="metric primary">
+          <span>mAP@0.5</span>
+          <strong>0.897</strong>
+        </div>
+        <div class="metric">
+          <span>Test Images</span>
+          <strong>224</strong>
+        </div>
+      </section>
+
+      <section class="control-band">
+        <div class="upload-zone" id="dropZone">
+          <input id="imageInput" type="file" accept="image/*">
+          <div>
+            <span class="upload-title">Choose or drop an image</span>
+            <span class="upload-subtitle" id="fileName">JPG, PNG, BMP, or WEBP</span>
+          </div>
+          <button type="button" class="browse-button" id="browseButton">Browse Image</button>
+        </div>
+
+        <div class="threshold-control">
+          <div class="threshold-header">
+            <span>Confidence Threshold</span>
+            <strong id="thresholdValue">0.25</strong>
+          </div>
+          <input id="confidenceInput" type="range" min="0.05" max="0.90" step="0.05" value="0.25">
+        </div>
+
+        <button id="runButton" class="run-button">Run Detection</button>
+      </section>
+
+      <section class="results-layout">
+        <div class="image-card">
+          <div class="card-header">
+            <h2>Original Image</h2>
+            <span id="imageMeta">No image selected</span>
+          </div>
+          <div class="image-stage">
+            <img id="originalImage" alt="">
+            <div class="empty-state" id="originalEmpty">Upload an image to begin</div>
+          </div>
+        </div>
+
+        <div class="image-card result-card">
+          <div class="card-header">
+            <h2>Detection Result</h2>
+            <span id="resultMeta">Waiting for inference</span>
+          </div>
+          <div class="image-stage">
+            <img id="resultImage" alt="">
+            <div class="empty-state" id="resultEmpty">Predictions will appear here</div>
+          </div>
+        </div>
+
+        <aside class="details-panel">
+          <div class="details-header">
+            <h2>Prediction Summary</h2>
+            <span id="countBadge">0 objects</span>
+          </div>
+
+          <div class="summary-stack" id="summaryStack">
+            <div class="summary-empty">No detections yet.</div>
+          </div>
+        </aside>
+      </section>
+    </main>
+  </div>
+
+  <script src="{{ url_for('static', filename='app.js') }}?v=4"></script>
+</body>
+</html>

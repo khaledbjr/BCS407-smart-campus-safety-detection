@@ -1,0 +1,13 @@
+train: ../train/images
+val: ../valid/images
+test: ../test/images
+
+nc: 5
+names: ['Emergency exit indicator light', 'emergencyligh', 'exit', 'left exit', 'right exit']
+
+roboflow:
+  workspace: khaleds-workspace-f0mmh
+  project: exit-lights-oqpew
+  version: 1
+  license: CC BY 4.0
+  url: https://universe.roboflow.com/khaleds-workspace-f0mmh/exit-lights-oqpew/dataset/1

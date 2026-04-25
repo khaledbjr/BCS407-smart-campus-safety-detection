@@ -1,0 +1,9 @@
+path: dataset
+train: images/train
+val: images/val
+test: images/test
+
+names:
+  0: wet_floor_sign
+  1: emergency_exit_sign
+  2: fire_alarm
